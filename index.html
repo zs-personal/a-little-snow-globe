@@ -8,10 +8,10 @@
     <title>For Evan &amp; Carissa ✦ A Christmas gift</title>
     <link rel="icon" type="image/svg+xml" href="./globe.svg" />
     <link rel="apple-touch-icon" href="./globe.png" />
-    <script type="module" crossorigin src="./assets/index-BsncB9aj.js"></script>
-    <link rel="modulepreload" crossorigin href="./assets/geometry-C0HSTaj_.js">
-    <link rel="modulepreload" crossorigin href="./assets/webgl-0KOsko4K.js">
-    <link rel="stylesheet" crossorigin href="./assets/index-CPk0Vqe3.css">
+    <script type="module" crossorigin src="./assets/index-DKqPsvG1.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/geometry-BZ9JWYXv.js">
+    <link rel="modulepreload" crossorigin href="./assets/webgl-eS70086s.js">
+    <link rel="stylesheet" crossorigin href="./assets/index-B71R9s3I.css">
   </head>
   <body>
     <div id="lights" aria-hidden="true"></div>
@@ -22,6 +22,7 @@
       </header>
       <div id="toy">
         <div id="glass">
+          <canvas id="sky" aria-hidden="true"></canvas>
           <canvas
             id="world"
             role="img"
@@ -37,7 +38,9 @@
               </linearGradient>
             </defs>
             <g fill="url(#ref)">
-              <path d="M46 159 Q72 79 160 40 C201 25 199 46 174 57 Q109 83 64 154 C52 172 40 178 46 159" />
+              <path
+                d="M46 159 Q72 79 160 40 C201 25 199 46 174 57 Q109 83 64 154 C52 172 40 178 46 159"
+              />
               <ellipse cx="35" cy="191" rx="6" ry="13" transform="rotate(19 35 191)" />
             </g>
             <g stroke-linecap="round" fill="none" stroke="#fffce8">
@@ -48,10 +51,29 @@
           </svg>
         </div>
         <div id="base"></div>
+        <img id="instant" alt="A souvenir from Rome. Our adventure awaits!" hidden />
       </div>
       <section id="actions">
         <div id="opening">
-          <button class="primary" id="open">
+          <div id="loading" role="status">Winding up the globe…</div>
+          <noscript>
+            <style>
+              #loading,
+              #open,
+              #toy,
+              #sound {
+                display: none !important;
+              }
+            </style>
+            <img
+              alt="Evan, Carissa and their five pets"
+              src="./photos/family.jpg"
+              width="280"
+              style="max-width: 88vw"
+            />
+            <p>Turn on JavaScript to open your gift.</p>
+          </noscript>
+          <button class="primary" id="open" disabled>
             <svg
               width="23"
               height="23"
@@ -75,18 +97,95 @@
             <button id="next" aria-label="Next chapter">›</button>
           </div>
         </div>
+        <div id="unwrapping" hidden>
+          <button class="primary" id="unwrap">Untie the bow</button>
+        </div>
         <div id="explore" hidden>
-          <button id="turn">Find the stowaways ↻</button>
-          <div id="hint">Drag to turn · Pinch to zoom · Tap to play</div>
+          <div class="discover">
+            <button id="turn">Find the stowaways ↻</button>
+            <button id="skySwitch">Sunset</button>
+          </div>
+          <div id="hint" role="status">Drag to turn · Pinch to zoom · Tap to play</div>
+          <div id="petKeys" class="visually-hidden" hidden></div>
           <div class="controls">
-            <button id="snow">❄ Snow</button><button id="read">Your gift</button
-            ><button id="again">Replay ↻</button>
+            <button id="snow">❄ Snow</button>
+            <button id="photos">
+              <svg
+                viewBox="0 0 24 24"
+                width="18"
+                height="18"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linejoin="round"
+              >
+                <path d="M2 7h5l2-3h6l2 3h5v13H2z" />
+                <circle cx="12" cy="13" r="4" /></svg
+              >Photos
+            </button>
+            <button id="read">Your gift</button><button id="again">Replay ↻</button>
           </div>
         </div>
       </section>
     </main>
     <button id="sound" aria-label="Mute sound"></button
     ><button id="pause" hidden aria-label="Pause"></button>
+    <section id="passes" role="dialog" aria-modal="true" aria-labelledby="pass-title" hidden>
+      <button class="music-toggle" aria-label="Mute sound"></button>
+      <div class="pass-box">
+        <div class="pass-head">
+          <div class="kicker"><i></i> Christmas mail <i></i></div>
+          <h2 id="pass-title">For our trip to Italy</h2>
+        </div>
+        <div id="pair"></div>
+        <div class="pass-end">
+          <p class="delivery">I’ll email you each a FlightGift voucher.</p>
+          <button id="note" class="primary">Read my note &nbsp; →</button>
+          <div class="timer" aria-hidden="true"><div id="wait"></div></div>
+        </div>
+      </div>
+    </section>
     <div id="letter" role="dialog" aria-label="A Christmas letter" aria-modal="true" hidden></div>
+    <section id="album" hidden role="dialog" aria-modal="true" aria-label="Our travel photos">
+      <div id="book">
+        <div class="photo-top">
+          <div class="kicker" id="photoName">Roma, Italia</div>
+          <button type="button" id="closeAlbum" aria-label="Close photos">
+            <svg
+              viewBox="0 0 24 24"
+              width="22"
+              height="22"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-width="2"
+              fill="none"
+            >
+              <path d="M6 6l12 12M18 6 6 18" />
+            </svg>
+          </button>
+        </div>
+        <div class="stack"><img id="print" draggable="false" alt="" aria-live="polite" /></div>
+        <div class="photo-controls">
+          <button id="older" aria-label="Previous photo">‹</button>
+          <span id="count" aria-live="polite"></span>
+          <button id="newer" aria-label="Next photo">›</button>
+        </div>
+        <a id="save" class="primary" download>
+          <svg
+            viewBox="0 0 24 24"
+            width="21"
+            height="21"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            fill="none"
+          >
+            <path d="M12 3v13m-5-5 5 5 5-5M4 16v4h16v-4" />
+          </svg>
+          <span id="saveLabel">Save photo</span>
+        </a>
+      </div>
+    </section>
   </body>
 </html>
